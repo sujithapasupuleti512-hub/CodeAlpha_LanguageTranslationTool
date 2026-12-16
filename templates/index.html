@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <title>Lingua — Language Translator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="shell">
+    <nav class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">文</span><span>lingua<span class="brand-dot">.</span></span></a>
+      <div class="nav-right"><span class="live-dot"></span><span>AI TRANSLATION STUDIO</span><span class="version">BETA</span></div>
+    </nav>
+
+    <section class="hero">
+      <div class="eyebrow"><span class="sparkle">✦</span> BREAK LANGUAGE BARRIERS</div>
+      <h1>Every word brings<br><span>us closer.</span></h1>
+      <p class="hero-copy">Translate your thoughts into any language.<br class="desktop-only"> Simple, clear, and made for everyone.</p>
+    </section>
+
+    <section class="translator-card">
+      <div class="card-head">
+        <div><span class="tiny-label">TRANSLATION WORKSPACE</span><h2>Translator</h2></div>
+        <div class="secure-pill"><span>✧</span> Quick &amp; simple</div>
+      </div>
+
+      <div class="language-bar">
+        <div class="language-select">
+          <label for="sourceLang">FROM</label>
+          <select id="sourceLang">
+            {% for code, name in languages.items() %}<option value="{{ code }}" {% if code == 'auto' %}selected{% endif %}>{{ name }}</option>{% endfor %}
+          </select>
+        </div>
+        <button class="swap-btn" id="swapBtn" title="Swap languages" aria-label="Swap languages">⇄</button>
+        <div class="language-select">
+          <label for="targetLang">TO</label>
+          <select id="targetLang">
+            {% for code, name in languages.items() %}{% if code != 'auto' %}<option value="{{ code }}" {% if code == 'te' %}selected{% endif %}>{{ name }}</option>{% endif %}{% endfor %}
+          </select>
+        </div>
+      </div>
+
+      <div class="panels">
+        <div class="text-panel input-panel">
+          <div class="panel-top"><span class="panel-title">Your text</span><span class="detected" id="sourceBadge">Auto detect</span></div>
+          <textarea id="sourceText" maxlength="4500" placeholder="Type or paste something to translate..."></textarea>
+          <div class="panel-bottom"><span id="charCount">0 / 4,500</span><button class="tool-btn" id="clearBtn" title="Clear text">Clear <span>×</span></button></div>
+        </div>
+        <div class="text-panel output-panel">
+          <div class="panel-top"><span class="panel-title">Translation</span><span class="result-status"><span class="status-dot"></span> RESULT</span></div>
+          <div id="translatedText" class="translated placeholder">Your translation will appear here...</div>
+          <div class="panel-bottom"><span id="targetBadge">Telugu</span><div class="output-actions"><button class="tool-btn" id="speakBtn" title="Listen to translation" disabled>Listen <span>◖))</span></button><button class="copy-btn" id="copyBtn" disabled>Copy <span>▣</span></button></div></div>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <div class="hint"><span class="hint-icon">✦</span> Meaningful communication starts here.</div>
+        <button class="translate-btn" id="translateBtn"><span class="btn-label">Translate now</span><span class="arrow">↗</span></button>
+      </div>
+      <div id="message" class="message" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="feature-row">
+      <div class="feature"><span class="feature-icon">⌘</span><div><strong>Easy to use</strong><small>A clean, focused workspace</small></div></div>
+      <div class="feature"><span class="feature-icon">◉</span><div><strong>Many languages</strong><small>Connect across cultures</small></div></div>
+      <div class="feature"><span class="feature-icon">↗</span><div><strong>Instant results</strong><small>Translate in a few clicks</small></div></div>
+    </section>
+    <footer><span>LINGUA <b>·</b> LANGUAGE TRANSLATION TOOL</span><span>Built with curiosity <span class="heart">♥</span></span></footer>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
